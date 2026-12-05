@@ -44,7 +44,9 @@ public static class Values
         string s => s,
         bool b => b ? "true" : "false",
         long l => l.ToString(CultureInfo.InvariantCulture),
-        double d => d.ToString(CultureInfo.InvariantCulture),
+        // G15 trims binary floating-point noise (210 * 1.1 prints as 231,
+        // not 231.00000000000003) while keeping 15 significant digits.
+        double d => d.ToString("G15", CultureInfo.InvariantCulture),
         _ => value.ToString() ?? "",
     };
 

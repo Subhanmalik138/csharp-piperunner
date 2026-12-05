@@ -1,0 +1,35 @@
+{
+  "name": "big-orders",
+  "sink": {
+    "path": "big-orders.csv",
+    "type": "csv"
+  },
+  "source": {
+    "path": "orders.csv",
+    "type": "csv"
+  },
+  "steps": [
+    {
+      "type": "filter",
+      "where": "amount > 100"
+    },
+    {
+      "remove": [
+        "customer"
+      ],
+      "set": {
+        "amount_usd": "amount * 1.1"
+      },
+      "type": "map"
+    },
+    {
+      "by": "amount",
+      "desc": true,
+      "type": "sort"
+    },
+    {
+      "count": 3,
+      "type": "limit"
+    }
+  ]
+}

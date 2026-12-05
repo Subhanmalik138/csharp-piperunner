@@ -1,0 +1,46 @@
+{
+  "name": "regional-totals",
+  "sink": {
+    "path": "regional-totals.jsonl",
+    "type": "jsonl"
+  },
+  "source": {
+    "path": "orders.csv",
+    "type": "csv"
+  },
+  "steps": [
+    {
+      "aggregations": [
+        {
+          "as": "total",
+          "field": "amount",
+          "function": "sum"
+        },
+        {
+          "as": "orders",
+          "field": "",
+          "function": "count"
+        },
+        {
+          "as": "average",
+          "field": "amount",
+          "function": "avg"
+        },
+        {
+          "as": "biggest",
+          "field": "amount",
+          "function": "max"
+        }
+      ],
+      "groupBy": [
+        "region"
+      ],
+      "type": "aggregate"
+    },
+    {
+      "by": "total",
+      "desc": true,
+      "type": "sort"
+    }
+  ]
+}

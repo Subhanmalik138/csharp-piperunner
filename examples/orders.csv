@@ -1,0 +1,8 @@
+order_id,region,amount,customer
+1,north,120.5,Alice
+2,south,45,Bob
+3,north,300,Alice
+4,south,120.5,Bob
+5,north,75,Carol
+6,south,210,Dan
+7,north,55,Eve
