@@ -41,8 +41,13 @@ public static class ExpressionParser
                 var raw = text[start..i];
                 if (!double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var number))
                     throw new PipelineException($"Invalid number '{raw}' in expression '{text}'.");
-                object value = long.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer)
-                    ? integer : number;
+                // NOTE: no ternary here — `cond ? longValue : doubleValue` widens
+                // the long to double. Keep the integer type when the literal is integral.
+                object value;
+                if (long.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer))
+                    value = integer;
+                else
+                    value = number;
                 tokens.Add(new Token(TokenKind.Number, raw, value));
                 continue;
             }

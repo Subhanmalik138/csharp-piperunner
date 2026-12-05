@@ -52,8 +52,8 @@ public sealed record BinaryExpr(string Op, Expr Left, Expr Right) : Expr
             "+" => Add(left, right),
             "-" => Arithmetic(left, right, (a, b) => a - b),
             "*" => Arithmetic(left, right, (a, b) => a * b),
-            "/" => right is null || Values.ToNumber(right) is 0 ? null : Arithmetic(left, right, (a, b) => a / b),
-            "%" => Arithmetic(left, right, (a, b) => a % b),
+            "/" => Divide(left, right, (a, b) => a / b),
+            "%" => Divide(left, right, (a, b) => a % b),
             "==" => Values.Equal(left, right),
             "!=" => !Values.Equal(left, right),
             "<" => Relational(left, right) is { } r1 && r1 < 0,
@@ -69,6 +69,14 @@ public sealed record BinaryExpr(string Op, Expr Left, Expr Right) : Expr
         if (left is string || right is string)
             return Values.ToText(left) + Values.ToText(right);
         return Arithmetic(left, right, (a, b) => a + b);
+    }
+
+    private static object? Divide(object? left, object? right, Func<double, double, double> op)
+    {
+        // Division/modulo by zero (or by a missing value) is null, not Infinity/NaN.
+        if (Values.ToNumber(right) is null or 0)
+            return null;
+        return Arithmetic(left, right, op);
     }
 
     private static object? Arithmetic(object? left, object? right, Func<double, double, double> op)

@@ -62,7 +62,7 @@ public sealed class JsonlSource : ISource
         JsonValueKind.True => true,
         JsonValueKind.False => false,
         JsonValueKind.String => element.GetString(),
-        JsonValueKind.Number => element.TryGetInt64(out var integer) ? integer : element.GetDouble(),
+        JsonValueKind.Number => element.TryGetInt64(out var integer) ? (object)integer : element.GetDouble(),
         JsonValueKind.Object or JsonValueKind.Array => element.GetRawText(),
         _ => element.GetRawText(),
     };

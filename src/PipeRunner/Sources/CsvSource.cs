@@ -36,7 +36,7 @@ public sealed class CsvSource : ISource
         List<string?>? record;
         while ((record = parser.ReadRecord()) is not null)
         {
-            if (record.Count == 1 && record[0] is null)
+            if (record.Count == 1 && string.IsNullOrEmpty(record[0]))
                 continue; // blank line
             var row = new Row();
             for (var i = 0; i < columns.Count; i++)

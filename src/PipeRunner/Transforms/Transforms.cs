@@ -231,7 +231,10 @@ public sealed class AggregateTransform : ITransform
         }
         if (!any)
             return null;
-        return anyLong && total == Math.Truncate(total) ? (long)total : total;
+        // NOTE: no ternary — `cond ? (long)total : total` widens the long to double.
+        if (anyLong && total == Math.Truncate(total))
+            return (long)total;
+        return total;
     }
 
     private static object? Average(List<Row> members, string field)
